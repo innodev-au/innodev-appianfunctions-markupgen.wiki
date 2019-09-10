@@ -29,12 +29,12 @@ The input we provided was:
 Consider the following example, similar to the previous one:
 ```javascript
 MarkupGen_html_newElem("a", {href: "www.wikipedia.org"},
-    "By clicking the link you will go to <Wikipedia>"
+    "Go to <Wikipedia>"
 )
 ```
 The contents passed as text will be escaped automatically:
 ```html
-<a href="www.wikipedia.org">By clicking the link you will go to &lt;Wikipedia&gt;</a>
+<a href="www.wikipedia.org">Go to &lt;Wikipedia&gt;</a>
 ```
 Although not explicitly mentioned in other examples, text values are always HTML-escaped when using the plugin functions. This means that there's no need to call functions such as _toHtml_.
 
