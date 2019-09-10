@@ -1,4 +1,4 @@
-* [Home](Home)
+* [Documentation Home](Documentation-Home)
 * [Motivation](Motivation)
 * [User Guide](User-Guide)
 * [Reference](Reference)
