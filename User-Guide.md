@@ -28,7 +28,9 @@ The input we provided was:
 ### Automatic escaping of text values
 Consider the following example, similar to the previous one:
 ```javascript
-MarkupGen_html_newElem("a", {href: "www.wikipedia.org"}, "By clicking the link you will go to <Wikipedia>")
+MarkupGen_html_newElem("a", {href: "www.wikipedia.org"},
+    "By clicking the link you will go to <Wikipedia>"
+)
 ```
 The contents passed as text will be escaped automatically:
 ```html
@@ -75,12 +77,15 @@ The intermediate representation will contain:
 ### Producing HTML output
 Going back to our first example, notice that if you call MarkupGen_html_newElem this way: 
 ```javascript
-MarkupGen_html_newElem("a", {href: "www.wikipedia.org"}, "Click here for more details")
+MarkupGen_html_newElem("a", {href: "www.wikipedia.org"}, 
+     "Click here for more details"
+)
 ```
 
 it actually returns **an object of type MarkupGen_HtmlPart** with a value of 
 ```javascript
- internalHtmlVal: "/HTML/=<a href="www.wikipedia.org">Click here for more details</a>"
+internalHtmlVal: 
+   "/HTML/=<a href="www.wikipedia.org">Click here for more details</a>"
 ```
 
 > Internal values are meant to be opaque. The value itself can be seen but it's not meant to be accessed by anything other than functions of this plugin. For example, don't try to get a substring of internalHtmlVal in order to get the HTML content. Futhermore, don't expect the object attribute name or value pattern to remain the same between plugin versions.
@@ -88,7 +93,9 @@ it actually returns **an object of type MarkupGen_HtmlPart** with a value of
 To actually produce HTML output, it's necessary to call ``MarkupGen_html_toText``. So, if in our previous example the **final result** we wanted to produce was only that `<a>` element, then we would use the following code:
 ```javascript
 markupgen_html_totext(
-    MarkupGen_html_newElem("a", {href: "www.wikipedia.org"}, "Click here for more details")
+    MarkupGen_html_newElem("a", {href: "www.wikipedia.org"},
+        "Click here for more details"
+    )
 )
 ```
 
@@ -96,4 +103,3 @@ which would produce **Text** with exactly the following value:
 ```html
 <a href="www.wikipedia.org">Click here for more details</a>
 ```
-
