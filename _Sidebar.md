@@ -2,5 +2,5 @@
 * [Motivation](Motivation)
 * [User Guide](User-Guide)
 * [Reference](Reference)
-* [Installing] (Installing)
+* [Installing](Installing)
 * [Compiling](Compiling)
