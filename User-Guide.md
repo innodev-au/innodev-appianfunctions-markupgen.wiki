@@ -10,7 +10,9 @@ The usage pattern is as follows:
 
 ### Creating an element
 ```javascript
-MarkupGen_html_newElem("a", {href: "www.wikipedia.org"}, "Click here for more details")
+MarkupGen_html_newElem("a", {href: "www.wikipedia.org"},
+   "Click here for more details"
+)
 ```
 
 This produces an **intermediate representation** that includes the following HTML content:
