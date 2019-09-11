@@ -1,6 +1,8 @@
 * [Home](Home)
 * [Motivation](Motivation)
 * [User Guide](User-Guide)
+  * [Tutorial](Tutorial)
+  * [Reference](Reference)
 * [Reference](Reference)
 * [Installing](Installing)
 * [Compiling](Compiling)
