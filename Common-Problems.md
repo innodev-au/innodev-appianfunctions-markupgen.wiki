@@ -14,6 +14,23 @@ Make sure that you call ``MarkupGen_html_toText`` **after** generating all HTML 
 
 For XML generation, you need to call ``MarkupGen_xml_toText``.
 
+**Calling concat or concatenating with & before calling ``MarkupGen_xml_toText``**
+```javascript
+/* Code with problem */
+Markupgen_html_totext(
+    markupgen_html_newelem("b", null, "Description: ") & "Some text"
+)
+```
+Solution: replace the & or concat with an array:
+```javascript
+Markupgen_html_totext(
+   {
+    markupgen_html_newelem("b", null, "Description: "),
+    "Some text"
+   }
+)
+```
+
 ## Your element tags are being escaped
 If the final output after calling ``MarkupGen_html_toText`` contains something like this:
 ```html
@@ -34,10 +51,12 @@ Possible causes are as described below.
 
 There may be text concatenated with an HTML element, like in the following example:
 ```javascript
+/* Code with problem */
 MarkupGen_html_newElem("p") & "Some Text"
 ```
 or concatenated with the _concat_ function
 ```javascript
+/* Code with problem */
 concat(MarkupGen_html_newElem("p"), "Some Text")
 ```
 Solution: turn these contents to an array
