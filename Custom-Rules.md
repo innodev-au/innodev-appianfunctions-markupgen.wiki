@@ -47,7 +47,7 @@ MarkupGen_html_toText(
 )
 ```
 
-# Creating an element custom rule
+## Creating an element custom rule
 To create a rule such as ``HTML_tag_a``, you may do this:
 
 1. Create a new expression rule named HTML_tag_a
