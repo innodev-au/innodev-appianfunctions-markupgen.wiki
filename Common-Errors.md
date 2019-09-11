@@ -17,6 +17,8 @@ If the final output after calling ``MarkupGen_html_toText`` contains something l
 ```
 This means that the HTML elements **were first converted to text** and then passed to ``MarkupGen_html_toText``.
 
+> Although this problem may occur to you, especially while you get used to the plugin, the behaviour is one of the strengths of this plugin. Escaping by default instead of by design is a better position to be in, especially when user input is included inside the HTML content.
+
 Possible causes are as described below.
 
 **Concatenating an HTML element**
