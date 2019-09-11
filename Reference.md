@@ -1,8 +1,8 @@
 The plugin provides the following functions:
 
 **For HTML Generation**:
-`MarkupGen_html_newElem`
 
+- `MarkupGen_html_newElem`
 Creates a new HTML element, such as `<p>` or `<a href="x">`.
 
 - `MarkupGen_html_toText` 
