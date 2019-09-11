@@ -52,3 +52,20 @@ MarkupGen_html_toText(
  }
 )
 ```
+
+**You passed the result of ``MarkupGen_html_newElem`` to a rule with input of type Text**
+
+Consider the case of a rule, rule1, that has input as Text. For instance,
+```javascript
+MarkupGen_html_toText(
+ {
+   rule!rule1(
+       contents: MarkupGen_html_newElem("p")
+   ),
+   "Some other content"  
+ }
+)
+```
+When calling ``rule!rule1``, the value of contents will first be converted to text. When calling ``MarkupGen_html_toText`` all text values  will be escaped.
+
+In order to fix this, change the rule input type to _Any Type_, or under certain circumstances to _MarkupGen_HtmlPart_ or an array of _MarkupGen_HtmlPart_.
