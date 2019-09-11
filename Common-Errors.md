@@ -1,0 +1,47 @@
+## You find ``internalHtmlVal=/HTML/=`` in the generated HTML
+
+This value is part of the internal representation of HTML elements. They are useful while developing and debugging but they are not meant to be displayed in the end result.
+
+Here are some possible causes.
+
+**Not calling MarkupGen_html_toText**
+
+Make sure that you call ``MarkupGen_html_toText`` **after** generating all HTML elements. Also, make sure you call it only once on a top-level expression rule and not inside a nested expression rule.
+
+For XML generation, you need to call ``MarkupGen_xml_toText``.
+
+## Your element tags are being escaped
+If the final output after calling ``MarkupGen_html_toText`` contains something like this:
+```javascript
+&lt;p&gt;
+```
+This means that the HTML elements **were first converted to text** and then passed to ``MarkupGen_html_toText``.
+
+Possible causes are as described below.
+
+**Concatenating an HTML element**
+
+There may be text concatenated with an HTML element, like in the following example:
+```javascript
+MarkupGen_html_newElem("p") & "Some Text"
+```
+or concatenated with the _concat_ function
+```javascript
+concat(MarkupGen_html_newElem("p"), "Some Text")
+```
+Solution: turn these contents to an array
+```javascript
+ {
+   MarkupGen_html_newElem("p"),
+  "Some Text"
+ }
+```
+Note that you will need to call ``MarkupGen_html_toText`` with those results somewhere in the code to properly turn the internal representation to text. In the previous example, if all we had were those two elements then we could call MarkupGen_html_toText:
+```javascript
+MarkupGen_html_toText(
+ {
+   MarkupGen_html_newElem("p"),
+  "Some Text"
+ }
+)
+```
