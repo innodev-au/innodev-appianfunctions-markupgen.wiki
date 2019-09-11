@@ -3,7 +3,7 @@ The usage pattern is as follows:
   * This produces an intermediate representation.
   * Elements may be nested.
   * For the contents of an element, you may pass another element, an Appian primitive such as text or number, or an array combining any of those.
-* As a final step, use ``MarkupGen_html_toText``. This produces text with all the content.
+* As a **final step**, use ``MarkupGen_html_toText``. This produces text with all the content.
   * For input, you may provide an element, an Appian primitive such as text or number, or an array combining any of those.
 
 > For XML generation, the pattern is the same. All you need to do is to use the functions that start with ``MarkupGen_xml`` instead.
