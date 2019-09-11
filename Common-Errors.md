@@ -55,7 +55,7 @@ MarkupGen_html_toText(
 
 **You passed the result of ``MarkupGen_html_newElem`` to a rule with input of type Text**
 
-Consider the case of a rule, rule1, that has input as Text. For instance,
+Consider the case of a rule, rule1, that has input _contents_ as Text:
 ```javascript
 MarkupGen_html_toText(
  {
