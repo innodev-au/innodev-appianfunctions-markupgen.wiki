@@ -67,7 +67,7 @@ You may follow the same pattern for any other rules.
 
 ## Considerations when creating element rules
 
-* For elements with optional attributes, such as the 'class' attribute of a 'div', you'll need to check to see if the value was provided to decide whether to include it in the dictionary. In order to create dictionaries dynamically, you may want to use 'Dictionary Utilities', another publicly-available custom plugin developed by Innodev.
+* For elements with optional attributes, such as the 'class' attribute of a 'div', you'll need to check to see if the value was provided to decide whether to include it in the dictionary. In order to create dictionaries dynamically, you may want to use **Dictionary Utilities**, another publicly-available custom plugin developed by Innodev.
 * The type of contents can be _Any Type_. If you wanted to make it more explicit, you could use the type Array of ``MarkupGen_HtmlPart``. The only problem with this is that you will need to call ``MarkupGen_html_newTextPart`` for any text you pass (such as "Click here to confirm your attendance" in the example) in order to convert text to a ``MarkupGen_HtmlPart`` instance.
 
 
