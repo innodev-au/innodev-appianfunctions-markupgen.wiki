@@ -1,3 +1,7 @@
+These are some common problems:
+* You find ``internalHtmlVal=/HTML/=`` in the generated HTML
+* Your element tags are being escaped with values such as ``&lt;p&gt;``
+
 ## You find ``internalHtmlVal=/HTML/=`` in the generated HTML
 
 This value is part of the internal representation of HTML elements. They are useful while developing and debugging but they are not meant to be displayed in the end result.
