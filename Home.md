@@ -6,6 +6,6 @@
   * [Tutorial](Tutorial)
   * [Reference](Reference)
   * [Custom Rules](Custom-Rules)
-  * [Common Errors](Common-Errors)
+  * [Common Problems](Common-Problems)
 * [Installing](Installing)
 * [Compiling](Compiling)
