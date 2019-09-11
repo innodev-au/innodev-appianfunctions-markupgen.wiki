@@ -3,5 +3,6 @@
 * [User Guide](User-Guide)
   * [Tutorial](Tutorial)
   * [Reference](Reference)
+  * [Custom Rules](Custom-Rules)
 * [Installing](Installing)
 * [Compiling](Compiling)
