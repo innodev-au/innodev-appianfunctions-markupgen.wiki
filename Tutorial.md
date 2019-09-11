@@ -20,10 +20,10 @@ This produces an **intermediate representation** that includes the following HTM
 <a href="www.wikipedia.org">Click here for more details</a>
 ```
 
-The input we provided was:
-* _The name of the HTML element_. In this case we used an anchor, "a".
-* _The attributes of the HTML element_. Use an Appian *dictionary* for this: surround key-value pairs with curly braces. In the example,we assigned _href_ a value of _www.wikipedia.org_. When you don't need any attributes for an element, you may provide a value of _null_.
-* _The contents of the element_. In this case we passed a text value.
+The function arguments we provided were:
+1. _The name of the HTML element_. In this case we used an anchor, "a".
+1. _The attributes of the HTML element_. Use an Appian *dictionary* for this: surround key-value pairs with curly braces. In the example,we assigned _href_ a value of _www.wikipedia.org_. When you don't need any attributes for an element, you may provide a value of _null_.
+1. _The contents of the element_. In this case we passed a text value.
 
 ### Automatic escaping of text values
 Consider the following example, similar to the previous one:
