@@ -1,6 +1,7 @@
 These are some common problems:
 * You find ``internalHtmlVal=/HTML/=`` in the generated HTML
 * Your element tags are being escaped with values such as ``&lt;p&gt;``
+* Value of x, element 0-based index y had an unsupported type
 
 ## You find ``internalHtmlVal=/HTML/=`` in the generated HTML
 
@@ -92,3 +93,46 @@ MarkupGen_html_toText(
 When calling ``rule!rule1``, the value of contents will first be converted to text. When calling ``MarkupGen_html_toText`` all text values  will be escaped.
 
 In order to fix this, change the rule input type to _Any Type_, or under certain circumstances to _MarkupGen_HtmlPart_ or an array of _MarkupGen_HtmlPart_.
+
+## Value of x, element 0-based index y had an unsupported type
+A value of an unsupported data type was passed in to the contents of an HTML element. For instance:
+```javascript
+/* produces error*/
+Markupgen_html_totext(
+  MarkupGen_html_newElem("p", null,
+   {
+    "Message sent at :",
+    now() /* problematic */
+   }
+  )
+)
+```
+
+produces the following error:
+```
+Expression evaluation error at function 'MarkupGen_html_newElem':
+java.lang.RuntimeException: Value for 'contents', element of 0-based index 1
+had an unsupported type [Date and Time]
+```
+
+**Cause**
+
+Values such as date or date/time are not supported.
+
+Only an HTML part, text, a number or an array of any of those is allowed.
+
+**Solution**
+
+Convert non-supported types to Text. In the case of conversion from date/time to text, pay special attention to whether you need the date in a local value or GMT.
+
+The previous example can be changed to:
+```javascript
+Markupgen_html_totext(
+ MarkupGen_html_newElem("p", null,
+  {
+    "Message sent at: ",
+    datetext(local(now()), "yyyy-MM-dd")
+  }
+ )
+)
+```
