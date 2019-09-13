@@ -7,7 +7,7 @@ java.lang.RuntimeException: Value for 'contents', element of 0-based index 1
 had an unsupported type [HtmlPart?list]
 ```
 
-Note that this error is specific to ``HtmlPart?list``. If you get the error for other types, check the [Common Problems](Common-Problems) section.
+Note that this error is specific to ``HtmlPart?list`` or ``XmlPart?list``. If you get the error for other types, check the [Common Problems](Common-Problems) section.
 
 **Solution**
 
