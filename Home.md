@@ -6,5 +6,6 @@
   * [Reference](Reference)
   * [Custom Rules](Custom-Rules)
   * [Common Problems](Common-Problems)
+  * [Known issues](Known-Issues)
 * [Installing](Installing)
 * [Compiling](Compiling)
