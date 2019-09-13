@@ -101,8 +101,8 @@ A value of an unsupported data type was passed in to the contents of an HTML ele
 Markupgen_html_totext(
   MarkupGen_html_newElem("p", null,
    {
-    "Message sent at :",
-    now() /* problematic */
+    "Message sent on :",
+    date(1970, 1, 1) /* problematic */
    }
   )
 )
@@ -112,7 +112,7 @@ produces the following error:
 ```
 Expression evaluation error at function 'MarkupGen_html_newElem':
 java.lang.RuntimeException: Value for 'contents', element of 0-based index 1
-had an unsupported type [Date and Time]
+had an unsupported type [Date]
 ```
 
 **Cause**
@@ -123,16 +123,16 @@ Only an HTML part, text, a number or an array of any of those is allowed.
 
 **Solution**
 
-Convert non-supported types to Text. In the case of conversion from date/time to text, pay special attention to whether you need the date in a local value or GMT.
+Convert non-supported types to Text. For instance, to convert a date to text you may use the _datetext_ function.
 
 The previous example can be changed to:
 ```javascript
 Markupgen_html_totext(
- MarkupGen_html_newElem("p", null,
+  MarkupGen_html_newElem("p", null,
   {
-    "Message sent at: ",
-    datetext(local(now()), "yyyy-MM-dd")
+    "Message sent on: ",
+    datetext(date(1970, 1, 1), "yyyy-MM-dd")
   }
- )
+  )
 )
 ```
